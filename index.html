@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЗАО «Добросталь»</title>
+<style>
+  :root {
+    --bg: #121417;
+    --bg-panel: #1c2025;
+    --steel: #d4d7db;
+    --accent: #f5a437;
+    --accent-dim: #8a611f;
+    --line: #383d44;
+    --text-dim: #aeb3b9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    background-image:
+      linear-gradient(rgba(232,144,28,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,144,28,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--steel);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  .stripe-bar {
+    height: 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--accent),
+      var(--accent) 14px,
+      #1a1a1a 14px,
+      #1a1a1a 28px
+    );
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 6vw;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .logo-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-group img {
+    height: 44px;
+    width: 44px;
+    object-fit: contain;
+  }
+
+  .logo {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .logo span { color: var(--accent); display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; }
+
+  nav a {
+    color: var(--steel);
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  nav a:hover, nav a:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+  .hero {
+    position: relative;
+    padding: 90px 6vw 90px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-anim {
+    width: 180px;
+    margin: 0 auto 24px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .hero-anim video { width: 100%; display: block; }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,144,28,0.1);
+    border: 1px solid var(--accent-dim);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+  }
+  .status-pill .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4caf50;
+    box-shadow: 0 0 8px #4caf50;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    color: #fff;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+  h1 .accent { color: var(--accent); }
+
+  .hero p {
+    margin-top: 22px;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    max-width: 55ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-row {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #12130f;
+  }
+  .btn-primary:hover { box-shadow: 0 6px 20px rgba(232,144,28,0.35); }
+
+  .btn-discord {
+    background: #5865F2;
+    color: #fff;
+  }
+  .btn-discord:hover { box-shadow: 0 6px 20px rgba(88,101,242,0.4); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--steel);
+    border: 1px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  section {
+    padding: 80px 6vw;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    color: #fff;
+    font-size: 1.9rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 42px;
+  }
+
+  .photo-banner {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto 0;
+    padding: 0 6vw;
+  }
+  .photo-banner .frame {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .photo-banner img {
+    width: 100%;
+    display: block;
+    max-height: 480px;
+    object-fit: cover;
+  }
+  .photo-banner .caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px 28px;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+  .about-grid p {
+    color: var(--text-dim);
+    margin-bottom: 18px;
+    font-size: 1.02rem;
+  }
+  .about-grid .location-tag {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .products-list {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 28px;
+  }
+  .products-list h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .products-list ul {
+    list-style: none;
+  }
+  .products-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--steel);
+  }
+  .products-list li:last-child { border-bottom: none; }
+  .products-list li strong { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  .org-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .org-table th, .org-table td {
+    text-align: left;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .org-table th {
+    background: #1b1f24;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+  .org-table td:first-child {
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .org-table td { color: var(--text-dim); }
+  .org-table tr:last-child td { border-bottom: none; }
+
+  @media (max-width: 600px) {
+    .org-table { font-size: 0.85rem; }
+    .org-table th, .org-table td { padding: 12px 14px; }
+  }
+
+  .req-list {
+    list-style: none;
+    counter-reset: req;
+  }
+  .req-list li {
+    counter-increment: req;
+    display: flex;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .req-list li:last-child { border-bottom: none; }
+  .req-list li::before {
+    content: counter(req, decimal-leading-zero);
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 1.1rem;
+    min-width: 36px;
+  }
+  .req-list .req-text strong { color: #fff; display: block; margin-bottom: 4px; }
+  .req-list .req-text { color: var(--text-dim); font-size: 0.95rem; }
+
+  .price-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .price-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 26px;
+  }
+  .price-card h3 {
+    color: var(--accent);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row .pname { color: var(--steel); }
+  .price-row .pval { color: #fff; font-weight: 700; text-align:right; }
+  .price-row .pmin { color: var(--text-dim); font-size: 0.78rem; display: block; font-weight:400; }
+  .price-note {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    text-align: center;
+  }
+
+  .cta-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .cta-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 32px;
+  }
+  .cta-card h3 {
+    color: #fff;
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+  .cta-card p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+  .cta-card .managers {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .manager-chip {
+    background: #1b1f24;
+    border: 1px solid var(--line);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .life-box {
+    background: linear-gradient(135deg, #1b1f24, #14161a);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 44px;
+    text-align: center;
+  }
+  .life-box p {
+    color: var(--text-dim);
+    max-width: 60ch;
+    margin: 0 auto 16px;
+  }
+  .life-box .tagline {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin-top: 20px;
+  }
+
+  .discord-cta {
+    background: linear-gradient(135deg, #1b1f24, #14161a);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 56px 6vw;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto 20px;
+  }
+  .discord-cta h2 { margin-bottom: 16px; }
+  .discord-cta p {
+    color: var(--text-dim);
+    max-width: 50ch;
+    margin: 0 auto 32px;
+  }
+
+  .disclaimer {
+    background: #241c0c;
+    border-top: 1px solid var(--accent-dim);
+    border-bottom: 1px solid var(--accent-dim);
+    padding: 16px 6vw;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #f0cb8a;
+    line-height: 1.5;
+  }
+  .disclaimer strong { color: var(--accent); }
+
+  footer {
+    text-align: center;
+    padding: 36px 6vw;
+    border-top: 1px solid var(--line);
+    color: #5a5f66;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    nav a { margin-left: 12px; font-size: 0.72rem; }
+    .hero { padding: 60px 6vw 50px; }
+    section { padding: 56px 6vw; }
+  }
+
+  /* Анимированные эмодзи */
+  @keyframes emoji-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes emoji-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+  }
+  @keyframes emoji-wiggle {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+  @keyframes emoji-flicker {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    25% { transform: scale(1.1) rotate(-4deg); opacity: 0.85; }
+    50% { transform: scale(0.95) rotate(3deg); opacity: 1; }
+    75% { transform: scale(1.08) rotate(-2deg); opacity: 0.9; }
+  }
+  .emoji-anim {
+    display: inline-block;
+  }
+  .emoji-bounce { animation: emoji-bounce 1.6s ease-in-out infinite; }
+  .emoji-pulse { animation: emoji-pulse 1.4s ease-in-out infinite; }
+  .emoji-wiggle { animation: emoji-wiggle 1.2s ease-in-out infinite; }
+  .emoji-flicker { animation: emoji-flicker 1.8s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<div class="disclaimer">
+  <span class="emoji-anim emoji-wiggle">⚠️</span> <strong>Внимание:</strong> все услуги и товары, представленные на сайте, действуют исключительно в рамках игрового сервера Garry's Mod «Доброград». После покупки вы получаете <strong>игровой</strong>, а не физический товар в реальной жизни.
+</div>
+
+<div class="stripe-bar"></div>
+
+<header>
+  <div class="logo-group">
+    <img src="assets/logo.jpeg" alt="Логотип Добросталь">
+    <div class="logo">Добросталь<span>ЗАО</span></div>
+  </div>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#structure">Отделы</a>
+    <a href="#prices">Цены</a>
+    <a href="#jobs">Работа</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-anim">
+    <video autoplay loop muted playsinline>
+      <source src="assets/logo-animation.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="status-pill"><span class="dot"></span>Сервер онлайн · Доброград</div>
+  <h1>ЗАО <span class="accent">«Добросталь»</span></h1>
+  <p>Металлургическое предприятие полного цикла — от добычи руды до поставки готовой стали и драгоценных материалов.</p>
+  <div class="cta-row">
+    <a href="#buy" class="btn btn-primary">Купить товар</a>
+    <a href="#prices" class="btn btn-outline">Узнать цены</a>
+    <a href="https://discord.gg/66jagKPqX" class="btn btn-discord">Трудоустройство</a>
+  </div>
+</section>
+
+<div class="photo-banner">
+  <div class="frame">
+    <img src="assets/factory-photo.png" alt="Производство ЗАО Добросталь">
+    <div class="caption">Производственный цех ЗАО «Добросталь»</div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-label">ПРОФИЛЬ КОМПАНИИ</div>
+  <h2>О нас</h2>
+  <div class="about-grid">
+    <div>
+      <span class="location-tag"><span class="emoji-anim emoji-bounce">📍</span> Доброград, промышленный сектор</span>
+      <p><strong style="color:#fff;">ЗАО «Добросталь»</strong> — частное металлургическое предприятие, работающее на благо развития Доброграда.</p>
+      <p>Мы — закрытая коммерческая организация, специализирующаяся на полном цикле производства: от добычи руды в шахтах до поставки готовой стали и драгоценных материалов. Наша цель — стабильно развиваться, наращивать мощности и укреплять позиции на рынке.</p>
+      <p>Мы тесно сотрудничаем с городской администрацией и выполняем важную роль в экономике сервера.</p>
+    </div>
+    <div class="products-list">
+      <h3>Наша продукция</h3>
+      <ul>
+        <li><strong>Руды:</strong> стальная, золотая, железная, серебряная</li>
+        <li><strong>Слитки:</strong> стали, золота, железа, серебра</li>
+        <li><strong>Сырьё:</strong> уголь, сера</li>
+        <li><strong>Драгоценности:</strong> алмазы, изумруды, сапфиры, топазы, рубины, жемчуг</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="structure">
+  <div class="section-label">ИЕРАРХИЯ</div>
+  <h2>Организационная структура</h2>
+  <table class="org-table">
+    <tr><th>Отдел</th><th>Должности</th></tr>
+    <tr><td>Руководство</td><td>Генеральный директор и Начальник цеха</td></tr>
+    <tr><td>Производственный блок</td><td>Шахтёры, Металлурги, Разнорабочие (логисты)</td></tr>
+    <tr><td>Техническая поддержка</td><td>IT-специалисты</td></tr>
+    <tr><td>Кадровая служба</td><td>Отдел кадров</td></tr>
+    <tr><td>Финансовый блок</td><td>Отдел бухгалтерии</td></tr>
+    <tr><td>Снабжение и сбыт</td><td>Агенты по снабжению</td></tr>
+    <tr><td>Маркетинг</td><td>Рекламодатели</td></tr>
+  </table>
+  <p style="margin-top:24px; color:var(--text-dim); font-size:0.95rem;">Каждый сотрудник — важное звено в общей цепочке. От работы шахтёра зависит загрузка металлурга, а от логиста — скорость доставки.</p>
+</section>
+
+<section id="requirements">
+  <div class="section-label">НАБОР ОТКРЫТ</div>
+  <h2>Требования к сотрудникам</h2>
+  <p style="margin-bottom:30px; color:var(--text-dim);">Мы только открываемся, поэтому вводим гибкие, но важные правила:</p>
+  <ul class="req-list">
+    <li>
+      <span class="req-text"><strong>Набор открыт для всех!</strong>Мы ждём как опытных игроков, так и новичков, готовых учиться.</span>
+    </li>
+    <li>
+      <span class="req-text"><strong>Испытательный срок</strong>Официального испытательного срока нет, однако для новичков предусмотрена стажировка в рамках RP — вы проходите практику под присмотром наставников, чтобы освоить процессы компании.</span>
+    </li>
+    <li>
+      <span class="req-text"><strong>Корпоративный транспорт (обязательно)</strong>Каждый сотрудник (особенно разнорабочие и агенты по снабжению) обязан иметь личный грузовой транспорт. Любая модель, любая раскраска — главное грузоподъёмность!</span>
+    </li>
+    <li>
+      <span class="req-text"><strong>Дресс-код и штрафы</strong>Единая форма разрабатывается, система штрафов пока отсутствует — мы строим дружный коллектив на доверии, а не на наказаниях. Следите за новостями!</span>
+    </li>
+  </ul>
+</section>
+
+<section id="prices">
+  <div class="section-label">АКТУАЛЬНО</div>
+  <h2>Рыночные цены</h2>
+  <div class="price-groups">
+    <div class="price-card">
+      <h3><span class="emoji-anim emoji-bounce">🪨</span> Слитки</h3>
+      <div class="price-row"><span class="pname">Сталь</span><span class="pval">3000<span class="pmin">торг до 2750</span></span></div>
+      <div class="price-row"><span class="pname">Золото</span><span class="pval">1350<span class="pmin">торг до 650</span></span></div>
+      <div class="price-row"><span class="pname">Железо</span><span class="pval">1250<span class="pmin">торг до 650</span></span></div>
+      <div class="price-row"><span class="pname">Серебро</span><span class="pval">1000<span class="pmin">торг до 500</span></span></div>
+    </div>
+    <div class="price-card">
+      <h3><span class="emoji-anim emoji-wiggle">⛏️</span> Руды</h3>
+      <div class="price-row"><span class="pname">Стальная</span><span class="pval">2500<span class="pmin">торг до 2250</span></span></div>
+      <div class="price-row"><span class="pname">Золотая</span><span class="pval">1150<span class="pmin">торг до 600</span></span></div>
+      <div class="price-row"><span class="pname">Железная</span><span class="pval">700<span class="pmin">торг до 450</span></span></div>
+      <div class="price-row"><span class="pname">Серебряная</span><span class="pval">550<span class="pmin">торг до 420</span></span></div>
+    </div>
+    <div class="price-card">
+      <h3><span class="emoji-anim emoji-pulse">💎</span> Драгоценности <span style="color:var(--text-dim); font-weight:400; text-transform:none;">(скидка макс. 10%)</span></h3>
+      <div class="price-row"><span class="pname">Алмаз</span><span class="pval">10000<span class="pmin">мин. 9000</span></span></div>
+      <div class="price-row"><span class="pname">Изумруд</span><span class="pval">9500<span class="pmin">мин. 8550</span></span></div>
+      <div class="price-row"><span class="pname">Сапфир</span><span class="pval">8500<span class="pmin">мин. 7650</span></span></div>
+      <div class="price-row"><span class="pname">Топаз</span><span class="pval">7500<span class="pmin">мин. 6750</span></span></div>
+      <div class="price-row"><span class="pname">Рубин</span><span class="pval">6500<span class="pmin">мин. 5850</span></span></div>
+      <div class="price-row"><span class="pname">Жемчужина</span><span class="pval">2000<span class="pmin">мин. 1800</span></span></div>
+    </div>
+    <div class="price-card">
+      <h3><span class="emoji-anim emoji-flicker">🔥</span> Сырьё</h3>
+      <div class="price-row"><span class="pname">Сера</span><span class="pval">2600<span class="pmin">торг до 2350</span></span></div>
+      <div class="price-row"><span class="pname">Уголь</span><span class="pval">450<span class="pmin">цена фиксирована</span></span></div>
+    </div>
+  </div>
+  <p class="price-note"><span class="emoji-anim emoji-wiggle">📌</span> Торг уместен, но не ниже указанных минимумов.</p>
+</section>
+
+<section id="buy">
+  <div class="section-label">СОТРУДНИЧЕСТВО</div>
+  <h2>Купить товар / Трудоустройство</h2>
+  <div class="cta-cards">
+    <div class="cta-card">
+      <h3><span class="emoji-anim emoji-bounce">🛒</span> Купить товар</h3>
+      <p>Для покупки напишите одному из наших менеджеров в Discord:</p>
+      <div class="managers">
+        <span class="manager-chip">daniilprofi</span>
+        <span class="manager-chip">mess1104</span>
+      </div>
+    </div>
+    <div class="cta-card">
+      <h3><span class="emoji-anim emoji-wiggle">👔</span> Трудоустройство</h3>
+      <p>Чтобы трудоустроиться, перейдите на наш Discord-канал и создайте тикет в канале «набор».</p>
+      <a href="https://discord.gg/66jagKPqX" class="btn btn-discord">Канал набора →</a>
+    </div>
+  </div>
+</section>
+
+<section id="life">
+  <div class="section-label">СООБЩЕСТВО</div>
+  <h2>Жизнь компании</h2>
+  <div class="life-box">
+    <p>Мы планируем проводить внутренние корпоративные мероприятия для сплочения коллектива. Участие приветствуется! Следите за анонсами в нашем Discord-канале.</p>
+    <div class="tagline">Вместе мы построим стальную столицу Доброграда! <span class="emoji-anim emoji-pulse">💪</span><span class="emoji-anim emoji-flicker">⚒️</span></div>
+  </div>
+</section>
+
+<section id="jobs">
+  <div class="discord-cta">
+    <div class="section-label" style="justify-content:center; display:flex;">СВЯЗЬ</div>
+    <h2>Присоединяйся к сообществу</h2>
+    <p>Все объявления, набор персонала и обсуждения смен — в нашем Discord-канале.</p>
+    <a href="https://discord.gg/QtbvT8Mfd" class="btn btn-discord">Перейти в Discord →</a>
+  </div>
+</section>
+
+<div class="disclaimer">
+  ⚠️ <strong>Внимание:</strong> все услуги и товары, представленные на сайте, действуют исключительно в рамках игрового сервера Garry's Mod «Доброград». После покупки вы получаете <strong>игровой</strong>, а не физический товар в реальной жизни.
+</div>
+
+<footer>
+  © 2026 ЗАО «Добросталь» · Garry's Mod · Доброград
+</footer>
+
+</body>
+</html>
